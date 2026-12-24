@@ -1,0 +1,17 @@
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sparkles span {
+  position: absolute;
+  color: #e96aa8;
+  font-size: 18px;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.6); }
+  50% { opacity: 0.9; transform: scale(1.2); }
+}

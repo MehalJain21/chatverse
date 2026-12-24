@@ -1,0 +1,49 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String       @id @default(uuid())
+  username     String       @unique
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  messages     Message[]
+  memberships  RoomMember[]
+}
+
+model Room {
+  id         String       @id @default(uuid())
+  name       String?
+  isGroup    Boolean      @default(false)
+  privateKey String?      @unique
+  createdAt  DateTime     @default(now())
+  members    RoomMember[]
+  messages   Message[]
+}
+
+model RoomMember {
+  roomId String
+  userId String
+  room   Room   @relation(fields: [roomId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@id([roomId, userId])
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  roomId    String
+  room      Room     @relation(fields: [roomId], references: [id])
+  senderId  String
+  sender    User     @relation(fields: [senderId], references: [id])
+  text      String
+  createdAt DateTime @default(now())
+
+  @@index([roomId, createdAt])
+    imageUrl  String?
+}

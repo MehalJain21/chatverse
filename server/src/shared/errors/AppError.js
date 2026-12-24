@@ -1,0 +1,7 @@
+// server/src/shared/errors/AppError.js
+export class AppError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
