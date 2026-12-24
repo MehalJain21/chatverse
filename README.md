@@ -16,3 +16,5 @@ React, Vite, Node.js, Express 5, Socket.io, PostgreSQL, Prisma 7, Cloudinary, Ge
 1. In `server`: copy `.env.example` to `.env` and fill the values
 2. In `server`: `npm install`, `npx prisma migrate dev`, `npx prisma generate`, `npm run dev`
 3. In `client`: `npm install`, `npm run dev`
+
+🔗 Live demo:  https://chatverse-swart.vercel.app
